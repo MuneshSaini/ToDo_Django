@@ -3,7 +3,9 @@ from todo.models import Task
 
 def home(request):
     task = Task.objects.filter(isCompleted = False).order_by('-updated_at')
+    completed_task = Task.objects.filter(isCompleted = True)
     context = {
-        'tasks': task
+        'tasks': task,
+        'completed_task': completed_task
     }
     return render(request, 'home.html', context)
